@@ -1,0 +1,25 @@
+function [int_out, slope_centre, sol] = vibrationAnalysis(nGrid, omega, G, h)
+
+    x = linspace(0, 2*pi, nGrid);
+
+    y = cos(omega*x) + 0.3*sin(2*omega*x);
+
+    dydx = diff(y)./diff(x);
+
+    slope_centre = dydx(round(length(dydx)/2));
+
+    int_out = trapz(x, y);
+
+    sol = G\h;
+
+    g = @(t) exp(-0.15*t).*cos(4*t);
+
+    t = 0:0.1:12;
+
+    figure;
+    plot(x, y, 'k-', 'LineWidth', 1.5); hold on;
+    plot(t, g(t), 'm--');
+    legend('Vibration Signal', 'Damped Cosine');
+    title('Vibration Analysis Results');
+
+end
